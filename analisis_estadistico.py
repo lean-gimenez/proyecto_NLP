@@ -27,6 +27,26 @@ def analizar_frecuencia():
     ax.barh(df_frec['palabra'], df_frec['conteo'], color='skyblue')
     ax.invert_yaxis() # la más frecuente sale arriba
     
+    #-------------------------------
+    
+    # Wordcloud
+    # Unir todo el texto en un gran párrafo
+    texto_total = " ".join(df['reseña_limpia'].astype(str))
+    
+    # Crear Objeto wordcloud
+    nube = WordCloud(
+        width = 800,
+        height = 400,
+        background_color = "white",
+        colormap= "Dark2"
+    ).generate(texto_total)
+    
+    fig, ax = plt.subplots(figsize=(10,5), layout='constrained')
+    ax.imshow(nube, interpolation="bilinear") # Mostrar imagen - Suaviza imagen
+    ax.axis("off") # Quitar números de los ejes
+    plt.title("Nube de palabras: Reseñas", fontsize=16)
+    plt.show()
+
 
 
 def analizar_calificaciones():
@@ -47,7 +67,7 @@ def analizar_calificaciones():
     top_10 = df_tabla.sort_values(by="total", ascending=False).head(10).drop(columns='total')
     
     # Graficar con barras apiladas
-    fig, ax = plt.subplots(figsize=(14,9), layout='constrained')
+    fig, ax = plt.subplots(figsize=(10,7), layout='constrained')
     # Color RdYlGn pinta todo en una gama de rojo, amarillo y verde, siendo rojo=1, amarillo=3 y verde=5.
     top_10.plot(kind='barh', stacked=True, colormap='RdYlGn', ax=ax)
     ax.set_title('Análisis de calificaciones: 10 hoteles más populares')

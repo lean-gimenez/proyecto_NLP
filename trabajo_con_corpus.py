@@ -1,4 +1,3 @@
-import sqlite3
 import recursos
 import corpus
 import pandas as pd
